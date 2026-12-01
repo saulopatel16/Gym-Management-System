@@ -1,9 +1,8 @@
 # Gym Management System
-# Contribution 1 - Member Management
+# Contribution 2 - Membership Status and Expiration
 # Saulo Patel
 
 from datetime import date
-
 
 class Member:
     """Stores info about a gym member"""
@@ -88,6 +87,46 @@ class Member:
 
         return self
 
+    def get_membership_status(self, today=None):
+        """Checks the current membership status"""
+
+        # use today's date if no date is provided
+        if today is None:
+            today = date.today()
+        else:
+            today = self.check_date(today)
+
+        # check if membership has started or expired
+        if today < self.start_date:
+            return "Not Started"
+
+        if today > self.expiration_date:
+            return "Expired"
+
+        return "Active"
+
+    def is_active(self, today=None):
+        """Checks if membership is active"""
+
+        return self.get_membership_status(today) == "Active"
+
+    def calculate_remaining_days(self, today=None):
+        """Calculates days remaining before expiration"""
+
+        if today is None:
+            today = date.today()
+        else:
+            today = self.check_date(today)
+
+        # calculate how many days are left
+        days_left = (self.expiration_date - today).days
+
+        # return 0 if membership already expired
+        if days_left < 0:
+            return 0
+
+        return days_left
+
     def __str__(self):
         """Displays member info"""
 
@@ -171,6 +210,15 @@ def update_member(members, member_id, **changes):
     return member.update(**changes)
 
 
+def calculate_remaining_days(member, today=None):
+    """Calculates remaining days for a member"""
+
+    if not isinstance(member, Member):
+        raise TypeError("Must provide a Member object.")
+
+    return member.calculate_remaining_days(today)
+
+
 if __name__ == "__main__":
 
     # create empty list to store gym members
@@ -208,3 +256,21 @@ if __name__ == "__main__":
     )
 
     print(find_member(gym_members, 101))
+
+    # check membership status and expiration
+    print("\nMembership Status:")
+
+    for member in gym_members:
+        print(f"\nMember: {member.name}")
+        print(f"Status: {member.get_membership_status()}")
+        print(f"Active: {member.is_active()}")
+        print(f"Days Remaining: {calculate_remaining_days(member)}")
+
+    # test membership status using different dates
+    print("\nMembership Status Examples:")
+
+    member = find_member(gym_members, 101)
+
+    print("Before Start:", member.get_membership_status("2026-10-01"))
+    print("During Membership:", member.get_membership_status("2026-11-15"))
+    print("After Expiration:", member.get_membership_status("2026-12-15"))
