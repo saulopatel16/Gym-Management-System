@@ -33,7 +33,7 @@ The project will use fictional member records and sample class schedules created
 
 - Saulo Patel - spatel35@stevens.edu - saulopatel16
 - Zhen Yang - zyang98@stevens.edu - YatogamiTohka-B
-- Kenneth Seinshin
+- Kenneth Seinshin - kseinshi@stevens.edu - kseinshi
 
 ## Project Status
 
