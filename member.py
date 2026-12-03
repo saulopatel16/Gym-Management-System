@@ -1,8 +1,8 @@
 # Gym Management System
-# Contribution 2 - Membership Status and Expiration
+# Contribution 3 - Membership Renewal
 # Saulo Patel
 
-from datetime import date
+from datetime import date, timedelta
 
 class Member:
     """Stores info about a gym member"""
@@ -16,7 +16,7 @@ class Member:
         self.start_date = self.check_date(start_date)
         self.expiration_date = self.check_date(expiration_date)
 
-        # make sure the expiration date is after the start date
+        # make sure the expiration date after the start date
         if self.expiration_date < self.start_date:
             raise ValueError("Expiration date cannot be before start date.")
 
@@ -127,6 +127,29 @@ class Member:
 
         return days_left
 
+    def renew(self, extra_days, today=None):
+        """Extends membership by a number of days"""
+
+        # make sure renewal days is a positive whole number
+        if isinstance(extra_days, bool) or not isinstance(extra_days, int) or extra_days <= 0:
+            raise ValueError("Renewal days must be a positive whole number.")
+
+        if today is None:
+            today = date.today()
+        else:
+            today = self.check_date(today)
+
+        # active memberships extend from expiration date
+        # expired memberships extend from today
+        if self.expiration_date >= today:
+            renewal_start = self.expiration_date
+        else:
+            renewal_start = today
+
+        self.expiration_date = renewal_start + timedelta(days=extra_days)
+
+        return self
+
     def __str__(self):
         """Displays member info"""
 
@@ -164,7 +187,6 @@ def find_member(members, member_id):
 
     return None
 
-
 def add_member(members, member_id, name, membership_plan,
                start_date, expiration_date):
     """adds a new member to the list"""
@@ -184,7 +206,6 @@ def add_member(members, member_id, name, membership_plan,
     members.append(new_member)
 
     return new_member
-
 
 def update_member(members, member_id, **changes):
     """Finds and updates an existing member"""
@@ -218,6 +239,15 @@ def calculate_remaining_days(member, today=None):
 
     return member.calculate_remaining_days(today)
 
+def renew_member(members, member_id, extra_days, today=None):
+    """Finds a member and renews their membership"""
+
+    member = find_member(members, member_id)
+
+    if member is None:
+        raise LookupError(f"Member ID {member_id} was not found.")
+
+    return member.renew(extra_days, today)
 
 if __name__ == "__main__":
 
@@ -274,3 +304,23 @@ if __name__ == "__main__":
     print("Before Start:", member.get_membership_status("2026-10-01"))
     print("During Membership:", member.get_membership_status("2026-11-15"))
     print("After Expiration:", member.get_membership_status("2026-12-15"))
+
+    # renew membership for 30 more days
+    print("\nRenew Member 101:")
+    print("Before:", find_member(gym_members, 101))
+
+    renew_member(gym_members, 101, 30, "2026-12-01")
+
+    print("After:", find_member(gym_members, 101))
+
+    # renew an expired membership
+    print("\nRenew Expired Member:")
+
+    expired_member = add_member(
+        gym_members, 103, "Jordan Lee",
+        "Monthly", "2026-09-01", "2026-09-30"
+    )
+
+    renew_member(gym_members, 103, 30, "2026-12-01")
+
+    print(expired_member)
