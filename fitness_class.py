@@ -1,8 +1,10 @@
 # Gym Management System
-# Contribution 3 - Class Cancellation and Duplicate Prevention
+# Contribution 4 - CSV Saving and Loading
 # Kenneth Seinshin
 
 """This module manages fitness class information and reservations."""
+
+import csv
 
 
 class FitnessClass:
@@ -64,6 +66,68 @@ class FitnessClass:
                 f"Available Spots: {self.available_spots()}")
 
 
+def save_classes(classes, filename):
+    """Saves fitness classes and reservations to a CSV file."""
+
+    with open(filename, "w", newline="") as file:
+        writer = csv.writer(file)
+
+        # Write the column names
+        writer.writerow(["class_id", "name", "instructor",
+                         "class_date", "class_time", "capacity",
+                         "reservations"])
+
+        # Save each fitness class
+        for fitness_class in classes:
+            reservations = ";".join(
+                str(member_id)
+                for member_id in fitness_class.reservations
+            )
+
+            writer.writerow([
+                fitness_class.class_id,
+                fitness_class.name,
+                fitness_class.instructor,
+                fitness_class.class_date,
+                fitness_class.class_time,
+                fitness_class.capacity,
+                reservations
+            ])
+
+
+def load_classes(filename):
+    """Loads fitness classes and reservations from a CSV file."""
+
+    classes = []
+
+    try:
+        with open(filename, "r", newline="") as file:
+            reader = csv.DictReader(file)
+
+            # Create a fitness class from each row
+            for row in reader:
+                fitness_class = FitnessClass(
+                    int(row["class_id"]),
+                    row["name"],
+                    row["instructor"],
+                    row["class_date"],
+                    row["class_time"],
+                    int(row["capacity"])
+                )
+
+                # Restore existing reservations
+                if row["reservations"]:
+                    for member_id in row["reservations"].split(";"):
+                        fitness_class.book_class(int(member_id))
+
+                classes.append(fitness_class)
+
+    except FileNotFoundError:
+        print("Fitness class file was not found.")
+
+    return classes
+
+
 if __name__ == "__main__":
     # Create a sample fitness class
     fitness_class = FitnessClass(
@@ -74,11 +138,16 @@ if __name__ == "__main__":
     fitness_class.book_class(1001)
     fitness_class.book_class(1002)
 
-    print("Before cancellation:")
-    print(fitness_class)
+    # Save the fitness class to a CSV file
+    classes = [fitness_class]
+    save_classes(classes, "fitness_classes.csv")
 
-    # Cancel the reservation for one member
-    fitness_class.cancel_reservation(1001)
+    print("Fitness classes saved successfully.")
 
-    print("\nAfter cancellation:")
-    print(fitness_class)
+    # Load the saved fitness class
+    loaded_classes = load_classes("fitness_classes.csv")
+
+    print("\nLoaded fitness classes:")
+
+    for fitness_class in loaded_classes:
+        print(fitness_class)
