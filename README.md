@@ -290,21 +290,21 @@ All 44 automated tests passed during system integration testing on Python 3.14.
 
 - GitHub: saulopatel16
 - Email: spatel35@stevens.edu
-- Stevens ID: 
+- Stevens ID: 20032964
 - Contributions: Membership management, member validation, membership status, expiration tracking, and renewal.
 
 ### Zhen Yang
 
 - GitHub: YatogamiTohka-B
 - Email: zyang98@stevens.edu
-- Stevens ID: 
+- Stevens ID: 20032725
 - Contributions: Attendance management, occupancy tracking, Pandas analysis, Matplotlib visualization, automated testing, system integration, CSV improvements, interactive user interface.
 
 ### Kenneth Seinshin
 
 - GitHub: kseinshi
 - Email: kseinshi@stevens.edu
-- Stevens ID: 
+- Stevens ID: 20034576
 - Contributions: Fitness class management, reservations, cancellations, capacity validation, CSV storage, and automated testing.
 
 ## Limitations
@@ -317,7 +317,7 @@ Class schedule conflicts are not checked. Reservation eligibility is based on th
 
 ## AI Assistance
 
-ChatGPT was used to generate the synthetic sample dataset, provide debugging guidance when we encountered errors.
+We used ChatGPT to generate the synthetic sample dataset, provide debugging guidance when we encountered errors.
 
 ## Project Video
 
