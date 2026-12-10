@@ -1,10 +1,12 @@
 # Gym Management System
 # Contribution 4 - CSV Saving and Loading
 # Kenneth Seinshin
+# Integration Update: Member ID Consistency by Zhen Yang
 
 """This module manages fitness class information and reservations."""
 
 import csv
+from member import Member
 
 
 class FitnessClass:
@@ -34,6 +36,9 @@ class FitnessClass:
     def book_class(self, member_id):
         """Allows a member to reserve a spot in the class."""
 
+        # Validate and convert member ID to a string
+        member_id = Member.check_id(member_id)
+
         # Prevent duplicate reservations
         if member_id in self.reservations:
             raise ValueError("Member already has a reservation.")
@@ -46,6 +51,9 @@ class FitnessClass:
 
     def cancel_reservation(self, member_id):
         """Allows a member to cancel their reservation."""
+
+        # Validate and convert member ID to a string
+        member_id = Member.check_id(member_id)
 
         # Make sure the member has an existing reservation
         if member_id not in self.reservations:
@@ -69,7 +77,7 @@ class FitnessClass:
 def save_classes(classes, filename):
     """Saves fitness classes and reservations to a CSV file."""
 
-    with open(filename, "w", newline="") as file:
+    with open(filename, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
 
         # Write the column names
@@ -101,7 +109,7 @@ def load_classes(filename):
     classes = []
 
     try:
-        with open(filename, "r", newline="") as file:
+        with open(filename, "r", newline="", encoding="utf-8") as file:
             reader = csv.DictReader(file)
 
             # Create a fitness class from each row
@@ -115,10 +123,10 @@ def load_classes(filename):
                     int(row["capacity"])
                 )
 
-                # Restore existing reservations
+                # Restore existing reservations as string IDs
                 if row["reservations"]:
                     for member_id in row["reservations"].split(";"):
-                        fitness_class.book_class(int(member_id))
+                        fitness_class.book_class(member_id)
 
                 classes.append(fitness_class)
 
