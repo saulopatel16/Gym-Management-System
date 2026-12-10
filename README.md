@@ -7,7 +7,7 @@ CPE/EE 551 - Python Final Project
 
 We developed a gym management system using Python to simplify daily gym operations. The system integrates membership management, attendance tracking, and fitness class reservations.
 
-Administrators can manage members, renew memberships, create fitness classes, and analyze attendance records. Members can check their membership status, check in and out, view current gym occupancy, and book or cancel fitness classes.
+This system we developed allows administrators to manage members, renew memberships, create fitness classes, and analyze attendance records. Also, members can check their membership status, check in and out, view current gym occupancy, and book or cancel fitness classes. Overall, we wanted to create an effective gym management system that would make the process easier for both the manager and members, while still adding unique features like the ability to see our current gym occupancy.
 
 ## Features
 
@@ -38,7 +38,7 @@ Administrators can manage members, renew memberships, create fitness classes, an
 
 All group members use Windows computers. The project was developed and tested on Windows using Python 3.14.10 and Visual Studio Code.
 
-The following instructions are for Windows. The program has not been tested on macOS, so macOS compatibility has not been verified.
+The following instructions are for Windows, we have not tested the program on macOS, so macOS compatibility has not been verified.
 
 ### Step 1: Install Required Software
 
