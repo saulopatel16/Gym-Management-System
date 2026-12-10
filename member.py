@@ -1,8 +1,25 @@
+
 # Gym Management System
 # Contribution 3 - Membership Renewal
 # Saulo Patel
+# Update - Member CSV Saving and Loading by Zhen Yang
 
+"""This module manages gym members, membership status, renewals,
+and CSV data persistence."""
+
+import csv
+from pathlib import Path
 from datetime import date, timedelta
+
+
+MEMBER_FIELDS = [
+    "member_id",
+    "name",
+    "membership_plan",
+    "start_date",
+    "expiration_date"
+]
+
 
 class Member:
     """Stores info about a gym member"""
@@ -16,7 +33,7 @@ class Member:
         self.start_date = self.check_date(start_date)
         self.expiration_date = self.check_date(expiration_date)
 
-        # make sure the expiration date after the start date
+        # Make sure the expiration date is after the start date
         if self.expiration_date < self.start_date:
             raise ValueError("Expiration date cannot be before start date.")
 
@@ -63,7 +80,7 @@ class Member:
                start_date=None, expiration_date=None):
         """Updates existing member info"""
 
-        # only change the info that was provided
+        # Only change the info that was provided
         new_name = self.name if name is None else self.check_text(name, "Name")
 
         new_plan = self.membership_plan if membership_plan is None else self.check_text(
@@ -76,7 +93,7 @@ class Member:
             expiration_date
         )
 
-        # check the dates before saving any changes
+        # Check the dates before saving any changes
         if new_expiration < new_start:
             raise ValueError("Expiration date can't be before start date.")
 
@@ -90,13 +107,13 @@ class Member:
     def get_membership_status(self, today=None):
         """Checks the current membership status"""
 
-        # use today's date if no date is provided
+        # Use today's date if no date is provided
         if today is None:
             today = date.today()
         else:
             today = self.check_date(today)
 
-        # check if membership has started or expired
+        # Check if membership has started or expired
         if today < self.start_date:
             return "Not Started"
 
@@ -118,10 +135,10 @@ class Member:
         else:
             today = self.check_date(today)
 
-        # calculate how many days are left
+        # Calculate how many days are left
         days_left = (self.expiration_date - today).days
 
-        # return 0 if membership already expired
+        # Return 0 if membership already expired
         if days_left < 0:
             return 0
 
@@ -130,7 +147,7 @@ class Member:
     def renew(self, extra_days, today=None):
         """Extends membership by a number of days"""
 
-        # make sure renewal days is a positive whole number
+        # Make sure renewal days is a positive whole number
         if isinstance(extra_days, bool) or not isinstance(extra_days, int) or extra_days <= 0:
             raise ValueError("Renewal days must be a positive whole number.")
 
@@ -139,8 +156,8 @@ class Member:
         else:
             today = self.check_date(today)
 
-        # active memberships extend from expiration date
-        # expired memberships extend from today
+        # Active memberships extend from expiration date
+        # Expired memberships extend from today
         if self.expiration_date >= today:
             renewal_start = self.expiration_date
         else:
@@ -180,18 +197,19 @@ def find_member(members, member_id):
 
     member_id = Member.check_id(member_id)
 
-    # go through list and look for matching ID
+    # Go through list and look for matching ID
     for member in members:
         if member.member_id == member_id:
             return member
 
     return None
 
+
 def add_member(members, member_id, name, membership_plan,
                start_date, expiration_date):
-    """adds a new member to the list"""
+    """Adds a new member to the list"""
 
-    # prevent members from having the same ID
+    # Prevent members from having the same ID
     if find_member(members, member_id) is not None:
         raise ValueError(f"Member ID {member_id} already exists.")
 
@@ -207,10 +225,11 @@ def add_member(members, member_id, name, membership_plan,
 
     return new_member
 
+
 def update_member(members, member_id, **changes):
     """Finds and updates an existing member"""
 
-    # only allow changes to these fields
+    # Only allow changes to these fields
     allowed = {
         "name",
         "membership_plan",
@@ -239,6 +258,7 @@ def calculate_remaining_days(member, today=None):
 
     return member.calculate_remaining_days(today)
 
+
 def renew_member(members, member_id, extra_days, today=None):
     """Finds a member and renews their membership"""
 
@@ -249,12 +269,76 @@ def renew_member(members, member_id, extra_days, today=None):
 
     return member.renew(extra_days, today)
 
+
+def save_members(members, filename):
+    """Saves all member information to a CSV file."""
+
+    filename = Path(filename)
+
+    # Create the data directory if it does not exist
+    filename.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(filename, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=MEMBER_FIELDS)
+
+        writer.writeheader()
+
+        # Convert each Member object into a CSV record
+        for member in members:
+            writer.writerow({
+                "member_id": member.member_id,
+                "name": member.name,
+                "membership_plan": member.membership_plan,
+                "start_date": member.start_date.isoformat(),
+                "expiration_date": member.expiration_date.isoformat()
+            })
+
+
+def load_members(filename):
+    """Loads member information from a CSV file."""
+
+    members = []
+    filename = Path(filename)
+
+    try:
+        with open(filename, "r", newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+
+            # Validate the CSV header
+            if not reader.fieldnames or not set(MEMBER_FIELDS).issubset(
+                reader.fieldnames
+            ):
+                raise ValueError("Invalid member CSV header.")
+
+            # Recreate Member objects from the saved records
+            for row in reader:
+                if None in row or any(
+                    row.get(field) is None for field in MEMBER_FIELDS
+                ):
+                    raise ValueError("Invalid member CSV record.")
+
+                add_member(
+                    members,
+                    row["member_id"],
+                    row["name"],
+                    row["membership_plan"],
+                    row["start_date"],
+                    row["expiration_date"]
+                )
+
+    except FileNotFoundError:
+        # A new system starts with an empty member list
+        return []
+
+    return members
+
+
 if __name__ == "__main__":
 
-    # create empty list to store gym members
+    # Create empty list to store gym members
     gym_members = []
 
-    # add two example members
+    # Add two example members
     add_member(
         gym_members, 101, "Sam Patel",
         "Monthly", "2026-11-01", "2026-12-01"
@@ -265,17 +349,17 @@ if __name__ == "__main__":
         "Annual", "2026-10-15", "2027-10-15"
     )
 
-    # display all members
+    # Display all members
     print("All Members:")
 
     for member in gym_members:
         print(member)
 
-    # search for a member
+    # Search for a member
     print("\nSearch for Member 101:")
     print(find_member(gym_members, 101))
 
-    # update member info
+    # Update member info
     print("\nUpdate Member 101:")
 
     update_member(
@@ -287,7 +371,7 @@ if __name__ == "__main__":
 
     print(find_member(gym_members, 101))
 
-    # check membership status and expiration
+    # Check membership status and expiration
     print("\nMembership Status:")
 
     for member in gym_members:
@@ -296,7 +380,7 @@ if __name__ == "__main__":
         print(f"Active: {member.is_active()}")
         print(f"Days Remaining: {calculate_remaining_days(member)}")
 
-    # test membership status using different dates
+    # Test membership status using different dates
     print("\nMembership Status Examples:")
 
     member = find_member(gym_members, 101)
@@ -305,7 +389,7 @@ if __name__ == "__main__":
     print("During Membership:", member.get_membership_status("2026-11-15"))
     print("After Expiration:", member.get_membership_status("2026-12-15"))
 
-    # renew membership for 30 more days
+    # Renew membership for 30 more days
     print("\nRenew Member 101:")
     print("Before:", find_member(gym_members, 101))
 
@@ -313,7 +397,7 @@ if __name__ == "__main__":
 
     print("After:", find_member(gym_members, 101))
 
-    # renew an expired membership
+    # Renew an expired membership
     print("\nRenew Expired Member:")
 
     expired_member = add_member(
