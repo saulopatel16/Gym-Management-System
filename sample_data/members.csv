@@ -1,0 +1,9 @@
+member_id,name,membership_plan,start_date,expiration_date
+M001,Alex Smith,Annual,2026-09-01,2027-09-01
+M002,Jordan Lee,Monthly,2026-12-01,2027-01-01
+M003,Taylor Brown,Annual,2026-10-15,2027-10-15
+M004,Morgan Chen,Monthly,2026-12-01,2027-01-01
+M005,Casey Wilson,Annual,2026-08-01,2027-08-01
+M006,Jamie Davis,Monthly,2026-12-01,2027-01-01
+M007,Riley Park,Monthly,2026-10-01,2026-11-01
+M008,Avery Martin,Annual,2027-01-01,2028-01-01
