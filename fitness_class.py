@@ -1,5 +1,5 @@
 # Gym Management System
-# Contribution 2 - Class Reservations and Available Spots
+# Contribution 3 - Class Cancellation and Duplicate Prevention
 # Kenneth Seinshin
 
 """This module manages fitness class information and reservations."""
@@ -32,11 +32,24 @@ class FitnessClass:
     def book_class(self, member_id):
         """Allows a member to reserve a spot in the class."""
 
+        # Prevent duplicate reservations
+        if member_id in self.reservations:
+            raise ValueError("Member already has a reservation.")
+
         # Make sure the class has available spots
         if self.available_spots() <= 0:
             raise ValueError("This class is full.")
 
         self.reservations.append(member_id)
+
+    def cancel_reservation(self, member_id):
+        """Allows a member to cancel their reservation."""
+
+        # Make sure the member has an existing reservation
+        if member_id not in self.reservations:
+            raise ValueError("Member does not have a reservation.")
+
+        self.reservations.remove(member_id)
 
     def __str__(self):
         """Returns the fitness class information as a string."""
@@ -61,4 +74,11 @@ if __name__ == "__main__":
     fitness_class.book_class(1001)
     fitness_class.book_class(1002)
 
+    print("Before cancellation:")
+    print(fitness_class)
+
+    # Cancel the reservation for one member
+    fitness_class.cancel_reservation(1001)
+
+    print("\nAfter cancellation:")
     print(fitness_class)
