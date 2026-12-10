@@ -127,6 +127,7 @@ All 44 automated tests passed during system integration testing.
 
 - GitHub: YatogamiTohka-B
 - Email: zyang98@stevens.edu
+- ID: 20032725
 - Attendance management, occupancy tracking, Pandas analysis, Matplotlib visualization, automated testing, system integration, CSV improvements, and interactive user interface.
 
 ### Kenneth Seinshin
