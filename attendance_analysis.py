@@ -1,7 +1,17 @@
+# Gym Management System
+# Attendance Analysis by Zhen Yang
+
+"""Analyzes gym attendance records using Pandas."""
+
 import pandas as pd
 import attendance
 
+
 def get_attendance_summary():
+    """Returns attendance statistics, including total check-ins,
+    check-outs, unique members, current occupancy, and daily check-ins.
+    """
+
     # Default summary when no data exists
     summary = {
         "total_checkins": 0,
@@ -17,8 +27,8 @@ def get_attendance_summary():
     if not records:
         return summary
 
+    # Convert attendance records into a Pandas DataFrame
     df = pd.DataFrame(records)
-
 
     # Convert timestamps to datetime objects
     df["timestamp"] = pd.to_datetime(df["timestamp"])
@@ -38,6 +48,7 @@ def get_attendance_summary():
     summary["unique_members"] = checkins["member_id"].nunique()
     summary["current_occupancy"] = attendance.get_current_occupancy()
 
+    # Convert daily statistics into a dictionary
     summary["daily_checkins"] = {
         date: int(count)
         for date, count in daily.items()
@@ -56,5 +67,6 @@ if __name__ == "__main__":
     print("Current Occupancy:", summary["current_occupancy"])
 
     print("\n=== Daily Check-ins ===")
+
     for date, count in summary["daily_checkins"].items():
         print(f"{date}: {count}")

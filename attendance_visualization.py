@@ -1,3 +1,7 @@
+# Gym Management System
+# Attendance Visualization by Zhen Yang
+
+"""Generates gym attendance charts using Matplotlib."""
 
 from pathlib import Path
 
@@ -9,6 +13,11 @@ from attendance_analysis import get_attendance_summary
 
 
 def create_daily_attendance_chart(output_path="charts/daily_attendance.png"):
+    """Creates a daily attendance bar chart and saves it as a PNG file.
+
+    Returns the chart file path, or None if no attendance data exists.
+    """
+
     # Get attendance statistics
     summary = get_attendance_summary()
     daily_checkins = summary["daily_checkins"]
