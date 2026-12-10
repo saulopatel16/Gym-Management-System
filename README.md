@@ -1,40 +1,144 @@
 # Gym Management System
 
-A Python-based gym management system for the CPE/EE 551 course project.
+CPE/EE 551 - Python Final Project
 
 ## Project Overview
 
-This project aims to help gym owners manage daily operations and make gym services more convenient for members. It brings membership information, attendance records, and fitness class reservations together in one program.
+We developed a gym management system using Python. The system integrates membership management, attendance tracking, and fitness class reservations.
 
-Administrators will manage member records, membership renewals, and fitness classes. Members will be able to view their own membership status, check how many members are currently inside the gym, and reserve available classes.
+Administrators can manage members and fitness classes, while members can check their membership status, check in and out, and reserve fitness classes.
 
-## Planned Features
+## Features
 
-- Member Management: Add, search, and update member records.
-- Membership Tracking: Check membership status, expiration dates, and renewals.
-- Attendance Tracking: Record check-ins and check-outs and calculate current gym occupancy.
-- Class Reservations: View classes, book or cancel reservations, and prevent duplicate bookings and overbooking.
-- Reports: Display summaries and charts of membership status, attendance, and class enrollment.
-- Data Storage: Read and save records using CSV files.
+### Administrator
 
-## Planned Technologies
+- Add, search, and update members.
+- Check membership status and renew memberships.
+- Create and view fitness classes.
+- View attendance statistics and charts.
 
-- Python 3.12, 3.13, or 3.14
-- Jupyter Notebook (`main.ipynb`) and supporting Python modules
-- Pandas for data processing
-- Matplotlib for charts
-- Pytest for testing
+### Member
 
-## Data
+- View membership information and status.
+- Check in and check out.
+- View current gym occupancy.
+- Book and cancel fitness class reservations.
+- View personal reservations.
 
-The project will use fictional member records and sample class schedules created by our group. Current gym occupancy will be calculated from recorded check-ins and check-outs.
+### Data Management
 
-## Team Members
+- Save and load data using CSV files.
+- Analyze attendance records using Pandas.
+- Generate attendance charts using Matplotlib.
+- Handle invalid inputs, duplicate operations, and class capacity limits.
 
-- Saulo Patel - spatel35@stevens.edu - saulopatel16
-- Zhen Yang - zyang98@stevens.edu - YatogamiTohka-B
-- Kenneth Seinshin - kseinshi@stevens.edu - kseinshi
+## Installation
 
-## Project Status
+The project was tested using Python 3.14.
 
-The project is currently under development. Installation instructions, usage examples, testing instructions, individual contributions, and the demonstration video link will be added as development progresses.
+Clone the repository:
+
+```bash
+git clone https://github.com/saulopatel16/Gym-Management-System.git
+cd Gym-Management-System
+```
+
+Install the required packages:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+For Windows users using Python 3.14:
+
+```bash
+py -3.14 -m pip install -r requirements.txt
+```
+
+## How to Run
+
+1. Open the project folder in Visual Studio Code.
+2. Install the Python and Jupyter extensions.
+3. Open `main.ipynb`.
+4. Select the Python kernel with the required packages installed.
+5. Run the code cell.
+6. Follow the interactive menu instructions.
+
+## Project Structure
+
+| File | Description |
+| --- | --- |
+| `main.ipynb` | Main program |
+| `gym.py` | System integration |
+| `gym_ui.py` | Interactive user interface |
+| `member.py` | Membership management |
+| `attendance.py` | Attendance and occupancy tracking |
+| `attendance_analysis.py` | Pandas data analysis |
+| `attendance_visualization.py` | Matplotlib visualization |
+| `fitness_class.py` | Fitness classes and reservations |
+| `tests/` | Automated tests |
+| `test_fitness_class.py` | Fitness class tests |
+| `requirements.txt` | Required Python packages |
+
+## Data and Storage
+
+All member information and fitness class schedules are fictional and created by our team.
+
+The system uses three CSV files to store data:
+
+- `members.csv` - Membership information.
+- `attendance.csv` - Check-in and check-out records.
+- `fitness_classes.csv` - Fitness classes and reservations.
+
+Local CSV files and generated attendance charts are excluded from the GitHub repository through `.gitignore`.
+
+When running the program for the first time, the system starts with no members, fitness classes, or attendance records. Users can add members and fitness classes through the administrator menu.
+
+CSV files are automatically created during program operation. Saved data will be restored when the program is restarted.
+
+
+## Testing
+
+The project uses Pytest for unit testing and system integration testing.
+
+Run all tests:
+
+```bash
+python -m pytest -q
+```
+
+For Windows users using Python 3.14:
+
+```bash
+py -3.14 -m pytest -q
+```
+
+All 44 automated tests passed during system integration testing.
+
+## Team Members and Contributions
+
+### Saulo Patel
+
+- GitHub: saulopatel16
+- Email: spatel35@stevens.edu
+- Membership management, member validation, membership status, and renewal.
+
+### Zhen Yang
+
+- GitHub: YatogamiTohka-B
+- Email: zyang98@stevens.edu
+- Attendance management, occupancy tracking, Pandas analysis, Matplotlib visualization, automated testing, system integration, CSV improvements, and interactive user interface.
+
+### Kenneth Seinshin
+
+- GitHub: kseinshi
+- Email: kseinshi@stevens.edu
+- Fitness class management, reservations, cancellations, capacity validation, CSV storage, and automated testing.
+
+## Limitations
+
+The system uses local CSV files and provides separate administrator and member operation modes without password-based authentication.
+
+## Demonstration Video
+
+YouTube Unlisted Link: To be added.
