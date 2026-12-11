@@ -255,34 +255,16 @@ All 44 automated tests passed during system integration testing on Python 3.14.
 
 ## Course Requirements
 
-### Part 1
-| Meaningful classes and composition | `gym.py`, `member.py`, `fitness_class.py` |
-| Meaningful functions | `attendance.py`, `member.py` |
-| Two advanced libraries | `attendance_analysis.py`, `attendance_visualization.py` |
-| Exception handling | `gym_ui.py`, `attendance.py`, `member.py` |
-| Pytest test cases | `tests/`, `test_fitness_class.py` |
-| Meaningful data I/O | `member.py`, `attendance.py`, `fitness_class.py` |
-| Loops and conditional statements | `gym_ui.py`, `gym.py` |
-| Mutable and immutable data types | Lists, dictionaries, strings, and integers in `member.py` and `attendance.py` |
-| Operator overloading | `__str__()` and `__eq__()` in `member.py` |
-| Docstrings, headers, and comments | Application modules |
-| Use of `__name__` | `main.ipynb`, `member.py`, `fitness_class.py` |
+### Part 1 - Completed
+Our project meets all ten Part 1 requirements by using multiple classes, functions, and advanced libraries such as Pandas and Matplotlib. We also implemented exception handling, automated testing, CSV file handling, loops, conditional statements, and operator overloading. Our code is organized into separate modules with meaningful comments and docstrings.
 
-### Part 2
-| Comprehension | Dictionary comprehension in `attendance_analysis.py` |
-| Built-in modules | `csv`, `datetime`, and `pathlib` |
-| Generator expression | Occupancy calculation in `attendance.py` |
-| Set operations | Membership update validation in `member.py` |
+### Part 2 - Completed 
+Our project meets four Part 2 requirements by using dictionary comprehension, built-in libraries, generator expressions, and set operations. These components help with attendance analysis, file handling, occupancy tracking, and membership management.
 
 ### Grading Rubric
-| Program correctness | Unit tests, integration tests, and manual testing |
-| Part 1 and Part 2 requirements | Course requirement tables above |
-| Proper code structure | `main.ipynb` and separate Python modules |
-| Naming and formatting | Descriptive names and organized Python code |
-| Docstrings and comments | Application source files |
-| Logical program flow | `gym.py` and `gym_ui.py` |
-| Documentation and completeness | `README.md`, `requirements.txt`, and sample data |
-| Project pitch and live demonstration | Project Video section |
+- Correctness and Requirements: Our program meets all ten Part 1 requirements and four Part 2 requirements. We included exception handling and automated tests to ensure the program works correctly.
+- Code Quality and Style: Our code is organized into separate modules with meaningful variable names, consistent formatting, comments, and docstrings.
+- Documentation and Presentation: Our README includes detailed installation instructions, program features, project structure, and individual team contributions. Our project video explains the system and demonstrates its functionality.
 
 ## Team Members and Contributions
 
