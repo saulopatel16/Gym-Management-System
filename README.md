@@ -291,7 +291,6 @@ We used ChatGPT to generate the synthetic sample dataset, provide debugging guid
 ## Project Video
 
 https://youtu.be/c9MftI4HO0k
-YouTube Unlisted Link: To be added.
 
 ## GitHub Repository
 
