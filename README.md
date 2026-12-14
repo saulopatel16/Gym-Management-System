@@ -1,4 +1,3 @@
-
 # Gym Management System
 
 CPE/EE 551 - Python Final Project
@@ -192,21 +191,9 @@ Saved records will be restored the next time the program is started.
 
 ## Project Structure
 
-| `main.ipynb` | Main program and entry point |
-| `gym.py` | Integrates all gym management modules |
-| `gym_ui.py` | Administrator and member menus |
-| `member.py` | Membership management and CSV storage |
-| `attendance.py` | Attendance and occupancy tracking |
-| `attendance_analysis.py` | Pandas attendance analysis |
-| `attendance_visualization.py` | Matplotlib attendance visualization |
-| `fitness_class.py` | Fitness classes and reservations |
-| `test_fitness_class.py` | Fitness class tests |
-| `tests/` | Unit and system integration tests |
-| `sample_data/` | Sample datasets for demonstration |
-| `data/` | Local runtime CSV files |
-| `charts/` | Generated attendance charts |
-| `requirements.txt` | Required Python packages |
-| `.gitignore` | Excludes local and generated files |
+We organized our project into multiple Python files to keep our code simple and easy to manage. The main.ipynb file runs the program, while gym.py connects all the modules together. Each main feature has its own file, including membership management, attendance tracking, and fitness class reservations.
+
+We also have separate files for attendance analysis using Pandas and visualization using Matplotlib. Our project includes CSV files for storing data, sample data for demonstration, and test files to make sure the program works correctly. The requirements.txt file contains the necessary Python packages, while .gitignore excludes unnecessary local and generated files.
 
 The `Gym` class in `gym.py` contains `Member` and `FitnessClass` objects and connects the membership, attendance, and reservation modules.
 
